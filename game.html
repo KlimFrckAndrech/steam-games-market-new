@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Карточка игры — Steam Games Market</title>
+  <meta name="description" content="Описание, цена, платформы, доля положительных отзывов и похожие игры. Игра выбирается по параметру адреса.">
+  <script>
+    /* тема до отрисовки: без мигания */
+    try { var t = localStorage.getItem("theme"); document.documentElement.dataset.theme = t === "light" ? "light" : "dark"; } catch (e) {}
+  </script>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a class="header__logo" href="index.html">Steam&nbsp;Games&nbsp;<span>Market</span></a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+        <span class="theme-toggle__icon" aria-hidden="true">☾</span>
+        <span class="theme-toggle__label">Тёмная тема</span>
+      </button>
+      <button class="header__burger" type="button" data-burger aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
+        <span class="header__burger-line"></span>
+      </button>
+      <nav class="header__nav" id="site-nav" aria-label="Основная навигация">
+        <ul class="header__list">
+          <li><a class="header__link" href="index.html">Главная</a></li>
+          <li><a class="header__link" href="catalog.html" aria-current="page">Каталог</a></li>
+          <li><a class="header__link" href="prices.html">Цены и отзывы</a></li>
+          <li><a class="header__link" href="platforms.html">Платформы</a></li>
+          <li><a class="header__link" href="wishlist.html">Список желаемого</a></li>
+          <li><a class="header__link" href="about.html">О данных</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" data-game>
+    <div class="container">
+      <div class="state" data-status hidden></div>
+      <p class="visually-hidden" role="status" data-live></p>
+    </div>
+
+    <article data-article hidden>
+      <section class="game-hero container" aria-labelledby="game-title">
+        <img class="game-hero__cover" data-cover alt="" width="460" height="215">
+        <div class="game-hero__info">
+          <h1 class="game-hero__title" id="game-title" data-title></h1>
+          <p class="game-hero__price" data-price></p>
+          <p class="game-hero__meta" data-date></p>
+          <p class="game-hero__meta" data-genres></p>
+          <p class="game-hero__desc" data-desc></p>
+          <div data-wish></div>
+        </div>
+        <ul class="gallery" data-gallery aria-label="Скриншоты игры"></ul>
+      </section>
+
+      <section class="container game-block" aria-labelledby="platforms-title">
+        <h2 id="platforms-title">Платформы и русская локализация</h2>
+        <ul class="badge-list" data-platforms></ul>
+      </section>
+
+      <section class="container game-block" aria-labelledby="score-title">
+        <h2 id="score-title">Отзывы игроков</h2>
+        <div class="score">
+          <p class="score__value" data-pct></p>
+          <div class="score__bar" data-bar role="img"><div class="score__fill" data-fill></div></div>
+          <p class="score__text" data-reviews></p>
+          <p class="score__text" data-balance></p>
+          <p class="score__text"><button class="tip__button" type="button" data-modal="pct">Как считается доля положительных отзывов</button></p>
+        </div>
+      </section>
+
+      <section class="container game-block split" aria-labelledby="read-title">
+      <div class="text">
+        <h2 id="read-title">Как читать эту карточку</h2>
+        <p>Цена указана в долларах США и носит справочный характер: сайт ничего не продаёт, а цена в магазине зависит от региона и скидок. Доля положительных отзывов показывает, какая часть отзывов игры положительная, а число отзывов говорит, насколько этому проценту можно доверять: когда отзывов сотни тысяч, процент устойчив, а при полусотне он заметно колеблется.</p>
+        <p>Индекс баланса отзывов от −100 до +100 переводит долю в словесную оценку, например «умеренное позитивное восприятие». Всё это описывает выборку из набора данных на март 2025 года: сегодняшние цифры в Steam могут отличаться. Сравнение с другими играми сделано по ценовому диапазону и году выхода, но оно не доказывает, что цена или год влияют на отзывы.</p>
+        <h3>Что говорят данные об этой игре</h3>
+        <ul class="text__list" data-findings></ul>
+      </div>
+      <img class="illustration" src="images/illustration-game-960.webp" srcset="images/illustration-game-480.webp 480w, images/illustration-game-960.webp 960w" sizes="(min-width: 1024px) 400px, 100vw" width="960" height="540" alt="Иллюстрация: карточка игры с горным пейзажем, звёздами рейтинга и ценником" loading="lazy">
+    </section>
+
+      <section class="container game-block" aria-labelledby="similar-title" data-similar-section>
+        <h2 id="similar-title">Похожие игры по цене и жанру</h2>
+        <ul class="catalog__grid" data-similar></ul>
+      </section>
+
+      <section class="container">
+        <div class="cta">
+          <h2>Что дальше</h2>
+          <p class="cta__text">Вернитесь в каталог, чтобы найти другие игры, или соберите список желаемого и посчитайте его стоимость.</p>
+          <div class="cta__actions">
+            <a class="button" href="catalog.html">В каталог</a>
+            <a class="button button--outline" href="wishlist.html">Список желаемого</a>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <h2 class="footer__title">Об источнике данных</h2>
+        <p class="footer__text">Данные: <a class="footer__link" href="https://www.kaggle.com/datasets/artermiloff/steam-games-dataset" rel="noopener">«Steam Games Dataset 2025»</a> (Kaggle, автор artermiloff), снимок на март 2025 года. Сайт показывает закономерности выборки, а не весь каталог Steam, и не даёт рекомендаций по цене.</p>
+        <p class="footer__text">Обложки подгружаются с серверов Steam и принадлежат правообладателям. Покупка на сайте не предусмотрена, цены справочные.</p>
+      </div>
+      <div>
+        <h2 class="footer__title">Разделы</h2>
+        <ul class="footer__list">
+          <li><a class="footer__link" href="catalog.html">Каталог</a></li>
+          <li><a class="footer__link" href="about.html">О данных</a></li>
+          <li><button class="footer__link footer__button" type="button" data-modal="limits">Ограничения данных</button></li>
+          <li><button class="footer__link footer__button" type="button" data-modal="covers">Условия использования обложек</button></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

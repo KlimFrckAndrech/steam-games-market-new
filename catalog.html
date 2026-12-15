@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каталог игр — Steam Games Market</title>
+  <meta name="description" content="Поиск по названию, фильтры по цене, платформе, жанру, году и русскому языку, сортировка и пагинация.">
+  <script>
+    /* тема до отрисовки: без мигания */
+    try { var t = localStorage.getItem("theme"); document.documentElement.dataset.theme = t === "light" ? "light" : "dark"; } catch (e) {}
+  </script>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a class="header__logo" href="index.html">Steam&nbsp;Games&nbsp;<span>Market</span></a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+        <span class="theme-toggle__icon" aria-hidden="true">☾</span>
+        <span class="theme-toggle__label">Тёмная тема</span>
+      </button>
+      <button class="header__burger" type="button" data-burger aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
+        <span class="header__burger-line"></span>
+      </button>
+      <nav class="header__nav" id="site-nav" aria-label="Основная навигация">
+        <ul class="header__list">
+          <li><a class="header__link" href="index.html">Главная</a></li>
+          <li><a class="header__link" href="catalog.html" aria-current="page">Каталог</a></li>
+          <li><a class="header__link" href="prices.html">Цены и отзывы</a></li>
+          <li><a class="header__link" href="platforms.html">Платформы</a></li>
+          <li><a class="header__link" href="wishlist.html">Список желаемого</a></li>
+          <li><a class="header__link" href="about.html">О данных</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" data-catalog>
+    <section class="intro">
+      <div class="container">
+        <h1 class="intro__title">Каталог игр</h1>
+        <p class="intro__lead">Выборка игр Steam из набора данных за март 2025 года: ищите по названию, отбирайте по цене, платформе, жанру, году и русскому языку, сортируйте по отзывам и дате.</p>
+        <form class="catalog__search field" role="search" aria-label="Поиск по названию">
+          <label class="field__label" for="search">Поиск по названию</label>
+          <input class="field__control" id="search" type="search" name="q" placeholder="Например, Portal" autocomplete="off">
+        </form>
+      </div>
+    </section>
+
+    <section class="catalog container" aria-labelledby="catalog-title">
+      <h2 class="visually-hidden" id="catalog-title">Фильтры и список игр</h2>
+
+      <aside class="filters" aria-label="Фильтры">
+        <button class="button button--outline filters__toggle" type="button" data-filters-toggle aria-expanded="false" aria-controls="filters-panel">Фильтры</button>
+        <form class="filters__panel" id="filters-panel" data-filters>
+          <div class="field">
+            <label class="field__label" for="f-bin">Цена</label>
+            <select class="field__control" id="f-bin" data-bin>
+              <option value="">Любая</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field__label" for="f-genre">Жанр</label>
+            <select class="field__control" id="f-genre" data-genre>
+              <option value="">Любой</option>
+            </select>
+          </div>
+          <fieldset class="field">
+            <legend class="field__label">Платформа</legend>
+            <label class="field__check"><input type="checkbox" value="Windows" data-platform> Windows</label>
+            <label class="field__check"><input type="checkbox" value="macOS" data-platform> macOS</label>
+            <label class="field__check"><input type="checkbox" value="Linux" data-platform> Linux</label>
+          </fieldset>
+          <div class="field">
+            <label class="field__check"><input type="checkbox" data-ru> Есть русский язык</label>
+          </div>
+          <fieldset class="field">
+            <legend class="field__label">Год выхода</legend>
+            <div class="field__row">
+              <label class="visually-hidden" for="f-from">С года</label>
+              <select class="field__control" id="f-from" data-from></select>
+              <label class="visually-hidden" for="f-to">По год</label>
+              <select class="field__control" id="f-to" data-to></select>
+            </div>
+            <p class="field__note" data-year-note aria-live="polite"></p>
+          </fieldset>
+          <button class="button button--outline" type="button" data-reset>Сбросить фильтры</button>
+        </form>
+      </aside>
+
+      <div class="catalog__results">
+        <div class="catalog__toolbar">
+          <p class="catalog__count" data-count aria-live="polite">Загрузка…</p>
+          <div class="catalog__sort">
+            <label class="field__label" for="sort">Сортировка</label>
+            <select class="field__control" id="sort" data-sort></select>
+          </div>
+        </div>
+        <div class="state" data-status hidden></div>
+        <p class="visually-hidden" role="status" data-live></p>
+        <ul class="catalog__grid" data-grid></ul>
+        <nav aria-label="Страницы каталога"><ul class="pagination" data-pager></ul></nav>
+      </div>
+    </section>
+
+    <section class="container">
+      <aside class="tip" aria-labelledby="tip-title">
+        <h2 class="tip__title" id="tip-title">Как читать долю положительных отзывов</h2>
+        <p class="tip__text">Это процент положительных оценок среди всех отзывов игры. Мы пересчитываем его по числу положительных и отрицательных отзывов из набора. В каталог попали игры минимум с 50 отзывами: при меньшем числе одна оценка слишком сильно сдвигает процент. Полоска на карточке показывает долю, а число рядом: сколько отзывов за ней стоит.</p>
+        <p class="tip__text"><button class="tip__button" type="button" data-modal="pct">Формула и пример</button></p>
+      </aside>
+    </section>
+
+    <section class="container game-block split" aria-labelledby="about-catalog">
+      <div class="text">
+      <h2 id="about-catalog">Что именно в каталоге</h2>
+      <p>В каталоге около полутора тысяч игр, вышедших с 2009 по 2024 год. Это не весь Steam, а выборка из набора данных на март 2025 года. Игры отбирались поровну по годам выхода и ценовым диапазонам, поэтому малоизвестных игр здесь больше, чем на витрине магазина. Игры 18+ и с тегами для взрослых в выборку не входят.</p>
+      <p>Фильтры работают вместе. Выберите жанр Strategy и цену «до 5 $», и останутся только недорогие стратегии. Платформы объединяются условием «и»: если отметить Linux и macOS, останутся игры, вышедшие на обеих. Названия жанров даны так, как они записаны в наборе, то есть по-английски.</p>
+      <p>Цены указаны в долларах США и носят справочный характер: купить игру на сайте нельзя. Если обложка не загрузилась с серверов Steam, вместо неё показывается заглушка.</p>
+    </div>
+      <img class="illustration" src="images/illustration-catalog-960.webp" srcset="images/illustration-catalog-480.webp 480w, images/illustration-catalog-960.webp 960w" sizes="(min-width: 1024px) 400px, 100vw" width="960" height="540" alt="Иллюстрация: сетка карточек игр, лупа и ползунки фильтров" loading="lazy">
+    </section>
+
+    <section class="container">
+      <div class="cta">
+        <h2>Что дальше</h2>
+        <p class="cta__text">Посмотрите, как цена связана с долей положительных отзывов, или узнайте, откуда взяты данные и что они не показывают.</p>
+        <div class="cta__actions">
+          <a class="button" href="prices.html">Цена и отзывы</a>
+          <a class="button button--outline" href="about.html">О данных</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <h2 class="footer__title">Об источнике данных</h2>
+        <p class="footer__text">Данные: <a class="footer__link" href="https://www.kaggle.com/datasets/artermiloff/steam-games-dataset" rel="noopener">«Steam Games Dataset 2025»</a> (Kaggle, автор artermiloff), снимок на март 2025 года. Сайт показывает закономерности выборки, а не весь каталог Steam, и не даёт рекомендаций по цене.</p>
+        <p class="footer__text">Обложки подгружаются с серверов Steam и принадлежат правообладателям. Покупка на сайте не предусмотрена, цены справочные.</p>
+      </div>
+      <div>
+        <h2 class="footer__title">Разделы</h2>
+        <ul class="footer__list">
+          <li><a class="footer__link" href="catalog.html">Каталог</a></li>
+          <li><a class="footer__link" href="about.html">О данных</a></li>
+          <li><button class="footer__link footer__button" type="button" data-modal="limits">Ограничения данных</button></li>
+          <li><button class="footer__link footer__button" type="button" data-modal="covers">Условия использования обложек</button></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

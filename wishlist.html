@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Список желаемого и калькулятор — Steam Games Market</title>
+  <meta name="description" content="До десяти игр в списке, цена со скидкой, итог списка и стоимость часа игры. Покупки на сайте нет.">
+  <script>
+    /* тема до отрисовки: без мигания */
+    try { var t = localStorage.getItem("theme"); document.documentElement.dataset.theme = t === "light" ? "light" : "dark"; } catch (e) {}
+  </script>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a class="header__logo" href="index.html">Steam&nbsp;Games&nbsp;<span>Market</span></a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+        <span class="theme-toggle__icon" aria-hidden="true">☾</span>
+        <span class="theme-toggle__label">Тёмная тема</span>
+      </button>
+      <button class="header__burger" type="button" data-burger aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
+        <span class="header__burger-line"></span>
+      </button>
+      <nav class="header__nav" id="site-nav" aria-label="Основная навигация">
+        <ul class="header__list">
+          <li><a class="header__link" href="index.html">Главная</a></li>
+          <li><a class="header__link" href="catalog.html">Каталог</a></li>
+          <li><a class="header__link" href="prices.html">Цены и отзывы</a></li>
+          <li><a class="header__link" href="platforms.html">Платформы</a></li>
+          <li><a class="header__link" href="wishlist.html" aria-current="page">Список желаемого</a></li>
+          <li><a class="header__link" href="about.html">О данных</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" data-wishlist>
+    <section class="intro">
+      <div class="container">
+        <h1 class="intro__title">Список желаемого</h1>
+        <p class="intro__lead">Соберите до десяти игр, введите скидку и время игры, и калькулятор покажет цену со скидкой, итог списка и стоимость часа. Покупки на сайте нет, всё считается только для ориентира. Список хранится в вашем браузере и никуда не отправляется.</p>
+      </div>
+    </section>
+
+    <div class="container"><div class="state" data-status hidden></div></div>
+
+    <section class="container game-block" aria-labelledby="list-title">
+      <h2 id="list-title">Ваши игры</h2>
+      <div class="state" data-empty tabindex="-1" hidden>
+        <p class="state__text">Список пока пуст. Добавьте игры кнопкой «В список» в каталоге или на странице игры.</p>
+        <a class="button" href="catalog.html">Перейти в каталог</a>
+      </div>
+      <ul class="wish-list" data-list></ul>
+    </section>
+
+    <section class="container game-block" aria-labelledby="calc-title" data-calc hidden>
+      <h2 id="calc-title">Итог</h2>
+      <div class="calc">
+        <dl class="calc__totals">
+          <dt>Игр в списке</dt><dd data-count></dd>
+          <dt>Итого со скидками</dt><dd class="calc__sum" data-sum aria-live="polite"></dd>
+          <dt>Экономия по введённым скидкам</dt><dd data-saving></dd>
+        </dl>
+        <div class="cta__actions">
+          <button class="button" type="button" data-summary-btn>Показать итог списка</button>
+          <button class="button button--outline" type="button" data-clear>Очистить список</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="container game-block split" aria-labelledby="how-title">
+      <div class="text">
+      <h2 id="how-title">Как работает калькулятор</h2>
+      <p>Цена со скидкой равна цене игры, умноженной на единицу минус скидка, делённую на сто: при цене 20 $ и скидке 25 % получится 15 $. Итог списка — сумма цен со скидкой всех игр. Стоимость часа игры — цена со скидкой, делённая на среднее время игры в часах.</p>
+      <p>Скидку вы вводите сами: в наборе данных она есть у части игр, но не сказано, учтена ли она уже в цене, поэтому подставлять её автоматически мы не стали. Время игры подставляется из набора, если оно там есть, но это среднее время игроков, а не время прохождения, и его можно поменять. Если времени нет, стоимость часа не считается. В списке может быть не больше десяти игр, введённые значения сохраняются в браузере.</p>
+    </div>
+      <img class="illustration" src="images/illustration-wishlist-960.webp" srcset="images/illustration-wishlist-480.webp 480w, images/illustration-wishlist-960.webp 960w" sizes="(min-width: 1024px) 400px, 100vw" width="960" height="540" alt="Иллюстрация: список с отметками, калькулятор и сердечко" loading="lazy">
+    </section>
+
+    <section class="container">
+      <div class="cta">
+        <h2>Что дальше</h2>
+        <p class="cta__text">Вернитесь в каталог за новыми играми или узнайте, откуда взяты данные и что они не показывают.</p>
+        <div class="cta__actions">
+          <a class="button" href="catalog.html">В каталог</a>
+          <a class="button button--outline" href="about.html">О данных</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <h2 class="footer__title">Об источнике данных</h2>
+        <p class="footer__text">Данные: <a class="footer__link" href="https://www.kaggle.com/datasets/artermiloff/steam-games-dataset" rel="noopener">«Steam Games Dataset 2025»</a> (Kaggle, автор artermiloff), снимок на март 2025 года. Сайт показывает закономерности выборки, а не весь каталог Steam, и не даёт рекомендаций по цене.</p>
+        <p class="footer__text">Обложки подгружаются с серверов Steam и принадлежат правообладателям. Покупка на сайте не предусмотрена, цены справочные.</p>
+      </div>
+      <div>
+        <h2 class="footer__title">Разделы</h2>
+        <ul class="footer__list">
+          <li><a class="footer__link" href="catalog.html">Каталог</a></li>
+          <li><a class="footer__link" href="about.html">О данных</a></li>
+          <li><button class="footer__link footer__button" type="button" data-modal="limits">Ограничения данных</button></li>
+          <li><button class="footer__link footer__button" type="button" data-modal="covers">Условия использования обложек</button></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
