@@ -9,8 +9,8 @@
 
 ## Ссылки
 
-- Сайт (GitHub Pages): https://klimfrckandrech.github.io/steam-games-market/
-- Репозиторий: https://github.com/KlimFrckAndrech/steam-games-market
+- Сайт (GitHub Pages): https://klimfrckandrech.github.io/steam-games-market-new/
+- Репозиторий: https://github.com/KlimFrckAndrech/steam-games-market-new
 - Набор данных (Kaggle): https://www.kaggle.com/datasets/artermiloff/steam-games-dataset
   — «Steam Games Dataset 2025», автор artermiloff, лицензия MIT (по данным страницы набора).
   Использован файл `games_march2025_full.csv`, снимок на март 2025 года (94 948 записей, 47 столбцов).
